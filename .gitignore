@@ -1,0 +1,37 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# VS Code and IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Vercel local configuration
+.vercel/
+
+# Node.js (for future development)
+node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# ZIP archives
+*.zip
