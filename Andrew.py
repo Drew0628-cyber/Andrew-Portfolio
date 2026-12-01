@@ -25,7 +25,7 @@ PROFILE = {
     ),
     "links": {
         "Email":"mailto: cheah.andrew0628@gmail.com",
-        "GitHub": "https://github.com/Drew-0628-cyber",
+        "GitHub": "https://github.com/Drew0628-cyber",
         "LinkedIn": "https://linkedin.com/in/andrewcheahkimteik",
         "CV": "cv.pdf",
     },
