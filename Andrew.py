@@ -5,29 +5,41 @@ OUTPUT_FILE = Path(__file__).resolve().with_name("index.html")
 
 PROFILE = {
     "name": "Andrew Cheah Kim Teik",
-    "title": "Computer Science Student | AI, Backend & Software Development",
+    "title": "Computer Science Student | Cyber Security Major",
     "location": "Puchong, Selangor, Malaysia",
     "school": "INTI International College Subang · Swinburne University of Technology",
     "availability": "Open to internship opportunities",
     "email": "cheah.andrew0628@gmail.com",
     "intro": (
-        "I am a Computer Science student majoring in Cyber Security, with a strong "
-        "interest in AI engineering, backend development and practical software systems. "
-        "I enjoy turning complex requirements into useful applications, connecting "
-        "intelligent features with reliable backend services, and learning through "
-        "hands-on technical work."
+        "Passionate about networking, IT infrastructure, cybersecurity, software "
+        "development and artificial intelligence. I enjoy exploring new technologies "
+        "and applying my knowledge to solve real-world problems."
     ),
-    "about_extra": (
-        "I currently lead a four-member university team developing an industry-based "
-        "Talent Profile Management System. The project has strengthened my experience "
-        "in technical problem-solving, system design, stakeholder communication and "
-        "collaborative development."
-    ),
+    "about_paragraphs": [
+        "Hi, I'm Andrew Cheah, a Computer Science student majoring in Cyber Security "
+        "at INTI International College Subang, in collaboration with Swinburne "
+        "University of Technology, Australia.",
+        "My primary interests are networking, IT infrastructure and cybersecurity. "
+        "Through practical labs, I have gained experience configuring Cisco routers "
+        "and switches, working with TCP/IP, OSPF, EIGRP, VLANs and ACLs, and "
+        "troubleshooting network connectivity.",
+        "Beyond networking, I enjoy exploring software development, data analytics "
+        "and artificial intelligence. I have worked with Python, C++, C#, JavaScript, "
+        "SQL, React.js and FastAPI across academic and practical projects.",
+        "As a team leader in a university-industry collaboration project, I contributed "
+        "to the development of an AI-powered Talent Profile Management System. "
+        "This experience strengthened my technical, problem-solving, leadership, "
+        "teamwork and communication skills.",
+        "I am curious, adaptable and motivated to learn. I aspire to build a career "
+        "in networking, IT infrastructure and cybersecurity while continuing to "
+        "develop my skills in software development, data and AI. I look forward to "
+        "gaining practical industry experience and contributing to meaningful solutions.",
+    ],
     "links": {
-        "Email":"mailto: cheah.andrew0628@gmail.com",
+        "Email":"mailto:cheah.andrew0628@gmail.com",
         "GitHub": "https://github.com/Drew0628-cyber",
         "LinkedIn": "https://linkedin.com/in/andrewcheahkimteik",
-        "CV": "cv.pdf",
+        "CV": "AndrewCheah_Resume.pdf",
     },
 }
 
@@ -169,7 +181,8 @@ SKILL_GROUPS = [
         "name": "Networking & Cybersecurity",
         "description": "Networking fundamentals and security lab experience",
         "items": [
-            "TCP/IP", "Cisco routers & switches", "OSPF", "EIGRP",
+            "TCP/IP", "Cisco routers & switches", "OSPF", "EIGRP", "VLANs",
+            "Network troubleshooting",
             "ACLs", "SSH", "AAA / RADIUS", "Wireshark", "Nmap",
             "Linux / Ubuntu", "VMware Workstation",
         ],
@@ -183,6 +196,8 @@ SKILL_GROUPS = [
         ],
     },
 ]
+
+SKILL_GROUPS.sort(key=lambda group: group["name"] != "Networking & Cybersecurity")
 
 EDUCATION = [
     {
@@ -212,8 +227,7 @@ CERTIFICATIONS = [
             "coursework / training."
         ),
         "note": (
-            "List this as a completed certification only if you have received "
-            "the corresponding certificate or badge."
+            "Cisco Networking Academy coursework / training."
         ),
     },
 ]
@@ -597,6 +611,7 @@ def certification_html(item):
 
 def build_page():
     p = PROFILE
+    about = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in p["about_paragraphs"])
     projects = "".join(project_html(item) for item in PROJECTS)
     skills = "".join(skill_html(item) for item in SKILL_GROUPS)
     education = "".join(education_html(item) for item in EDUCATION)
@@ -625,7 +640,7 @@ def build_page():
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAFAFA">
-  <meta name="description" content="{escape(p["title"])}. Portfolio of {escape(p["name"])}, showcasing AI, backend, software development, cybersecurity and IoT projects.">
+  <meta name="description" content="{escape(p["title"])}. Portfolio of {escape(p["name"])}, showcasing networking, cybersecurity, software development, AI and IoT projects.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{escape(p["name"])} | Portfolio">
   <meta property="og:description" content="{escape(p["title"])}">
@@ -656,7 +671,7 @@ def build_page():
     <div class="wrap">
       <section class="hero" id="top">
         <div class="eyebrow">Portfolio · 2026</div>
-        <h1>Building useful systems<br>with <span>intelligence</span>.</h1>
+        <h1>Hi, I'm Andrew Cheah.<br><span>Connecting technology with practical solutions.</span></h1>
         <div class="hero-role">{escape(p["title"])}</div>
         <p class="hero-copy">{escape(p["intro"])}</p>
         <div class="hero-actions">
@@ -681,20 +696,13 @@ def build_page():
         </div>
         <div class="about-grid">
           <div class="about-copy reveal">
-            <p>{escape(p["intro"])}</p>
-            <p>{escape(p["about_extra"])}</p>
-            <p>
-              Alongside software and AI development, my Cyber Security studies have
-              given me a foundation in networking, infrastructure and security
-              concepts. I value clear communication, practical experimentation and
-              understanding why a system works—not just making it run.
-            </p>
+            {about}
           </div>
           <aside class="info-panel reveal">
             <h3>Quick profile</h3>
             <div class="info-row"><span>Study</span><span>Computer Science</span></div>
             <div class="info-row"><span>Major</span><span>Cyber Security</span></div>
-            <div class="info-row"><span>Focus</span><span>AI & Backend</span></div>
+            <div class="info-row"><span>Focus</span><span>Networking, Infrastructure & Cyber Security</span></div>
             <div class="info-row"><span>Team role</span><span>Project leadership</span></div>
             <div class="info-row"><span>Based in</span><span>Selangor, Malaysia</span></div>
           </aside>
@@ -751,8 +759,8 @@ def build_page():
           <div class="section-kicker">06 / Contact</div>
           <h2>Let's connect.</h2>
           <p>
-            I'm interested in internship opportunities and opportunities to learn,
-            contribute and build useful software. Feel free to reach out.
+            I'm open to internship opportunities in networking, IT infrastructure,
+            cybersecurity and related technology fields. Feel free to reach out.
           </p>
           <div class="contact-links">
             {links_html(contact_links, "btn btn-secondary")}
@@ -812,7 +820,7 @@ def build():
     page = build_page()
     OUTPUT_FILE.write_text(page, encoding="utf-8")
     print(f"Portfolio generated: {OUTPUT_FILE.resolve()}")
-    print("Next: open index.html in your browser and replace the TODO links in PROFILE.")
+    print("Next: open index.html in your browser to preview the portfolio.")
 
 
 if __name__ == "__main__":
