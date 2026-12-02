@@ -56,9 +56,12 @@ NAV_ITEMS = [
 PROJECTS = [
     {
         "number": "01",
+        "preview": "A recruitment platform that helps hiring teams search résumés and compare candidates.",
+        "role": "I led a four-member team, coordinated with the industry client and worked on the AI and backend features.",
+        "skills": "I practised turning hiring criteria into scoring rules and explaining how each candidate matched a role.",
         "name": "Talent Profile Management System",
         "type": "Final Year Project · Team Leader · AI / Backend",
-        "status": "In development",
+        "status": "Completed",
         "summary": (
             "An industry-based talent management platform designed to support "
             "recruitment workflows, from candidate applications and resume processing "
@@ -95,6 +98,9 @@ PROJECTS = [
     },
     {
         "number": "02",
+        "preview": "An adaptive traffic light that responds to road conditions and reports activity to a SmartCity dashboard.",
+        "role": "I led the SmartCity architecture and helped connect the traffic-light subsystem to the wider platform.",
+        "skills": "I practised tracing sensor data from the device to the dashboard and using edge analytics to evaluate signal timing.",
         "name": "Smart Traffic Light System & SmartCity",
         "type": "IoT · Architecture Lead",
         "status": "Academic project",
@@ -129,6 +135,9 @@ PROJECTS = [
     },
     {
         "number": "03",
+        "preview": "A route planner that uses predicted traffic to recommend three alternative routes.",
+        "role": "My coursework focused on traffic prediction, route-search algorithms and visualising how those algorithms explore a map.",
+        "skills": "I learned to connect traffic forecasts to route selection and compare how search algorithms behave across different maps.",
         "name": "TBRGS: Traffic-Based Route Guidance System",
         "type": "AI / Algorithms · Coursework",
         "status": "Academic project",
@@ -518,6 +527,17 @@ img, video, svg { max-width: 100%; height: auto; }
   .hero-actions .btn, .contact-links .btn { width: 100%; }
   .project-card { padding: 16px; }
 }
+
+.project-list .project-card { padding: 0; }
+.project-card summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(16px, 3vw, 28px); cursor: pointer; list-style: none; border-radius: inherit; }
+.project-card summary::-webkit-details-marker { display: none; }
+.project-card summary::after { content: ""; flex: none; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.project-card[open] summary::after { transform: rotate(225deg); }
+.project-card summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.project-card summary h3 { margin: 0; }
+.project-preview { display: block; margin-top: 6px; color: var(--muted); font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: normal; }
+.project-body { margin: 0 clamp(16px, 3vw, 28px); padding-bottom: 24px; border-top: 1px solid var(--line); }
+.project-body p { margin: 0; color: var(--muted); }
 """
 
 
@@ -559,19 +579,24 @@ def project_html(project):
     points = "".join(f"<li>{escape(point)}</li>" for point in project["contribution"])
     project_links = links_html(project["links"], "project-link")
     return f"""
-    <article class="project-card reveal">
-      <div class="project-top">
-        <span class="project-number">PROJECT / {escape(project["number"])}</span>
-        <span class="project-status">{escape(project["status"])}</span>
+    <details class="project-card reveal" name="featured-project">
+      <summary>
+        <h3>{escape(project["name"])}<span class="project-preview">{escape(project["preview"])}</span></h3>
+      </summary>
+      <div class="project-body">
+        <h4>About the project</h4>
+        <p>{escape(project["summary"])}</p>
+        <h4>My role</h4>
+        <p>{escape(project["role"])}</p>
+        <h4>What I did</h4>
+        <ul>{points}</ul>
+        <h4>Skills I developed</h4>
+        <p>{escape(project["skills"])}</p>
+        <h4>Tools and techniques I used</h4>
+        <div class="chips">{chips_html(project["stack"])}</div>
+        {f'<div class="project-links">{project_links}</div>' if project_links else ''}
       </div>
-      <h3>{escape(project["name"])}</h3>
-      <div class="project-type">{escape(project["type"])}</div>
-      <p class="project-summary">{escape(project["summary"])}</p>
-      <h4>MY CONTRIBUTIONS</h4>
-      <ul>{points}</ul>
-      <div class="chips">{chips_html(project["stack"])}</div>
-      {f'<div class="project-links">{project_links}</div>' if project_links else ''}
-    </article>
+    </details>
     """
 
 

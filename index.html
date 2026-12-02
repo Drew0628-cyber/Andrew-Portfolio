@@ -290,6 +290,17 @@ img, video, svg { max-width: 100%; height: auto; }
   .hero-actions .btn, .contact-links .btn { width: 100%; }
   .project-card { padding: 16px; }
 }
+
+.project-list .project-card { padding: 0; }
+.project-card summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(16px, 3vw, 28px); cursor: pointer; list-style: none; border-radius: inherit; }
+.project-card summary::-webkit-details-marker { display: none; }
+.project-card summary::after { content: ""; flex: none; width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.project-card[open] summary::after { transform: rotate(225deg); }
+.project-card summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.project-card summary h3 { margin: 0; }
+.project-preview { display: block; margin-top: 6px; color: var(--muted); font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: normal; }
+.project-body { margin: 0 clamp(16px, 3vw, 28px); padding-bottom: 24px; border-top: 1px solid var(--line); }
+.project-body p { margin: 0; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -361,47 +372,62 @@ img, video, svg { max-width: 100%; height: auto; }
           <p class="section-intro">Selected academic and industry-collaboration projects, with an emphasis on my role and technical contributions.</p>
         </div>
         <div class="project-list">
-    <article class="project-card reveal">
-      <div class="project-top">
-        <span class="project-number">PROJECT / 01</span>
-        <span class="project-status">In development</span>
+    <details class="project-card reveal" name="featured-project">
+      <summary>
+        <h3>Talent Profile Management System<span class="project-preview">A recruitment platform that helps hiring teams search résumés and compare candidates.</span></h3>
+      </summary>
+      <div class="project-body">
+        <h4>About the project</h4>
+        <p>An industry-based talent management platform designed to support recruitment workflows, from candidate applications and resume processing to talent discovery, interview coordination and hiring approvals.</p>
+        <h4>My role</h4>
+        <p>I led a four-member team, coordinated with the industry client and worked on the AI and backend features.</p>
+        <h4>What I did</h4>
+        <ul><li>Leading a four-member university team and coordinating development work with industry-client stakeholders.</li><li>Developing an AI-assisted recruitment experience with natural-language candidate search, candidate comparison and explainable recommendations.</li><li>Designing a deterministic competency-scoring approach using weighted skills, experience, domain knowledge, education and tools, with required/preferred-skill handling and evidence-based explanations.</li><li>Working on a resume-processing pipeline that combines document extraction/OCR and language-model fallback approaches.</li><li>Integrating language-model services for query interpretation and explanations while keeping candidate ranking logic deterministic.</li></ul>
+        <h4>Skills I developed</h4>
+        <p>I practised turning hiring criteria into scoring rules and explaining how each candidate matched a role.</p>
+        <h4>Tools and techniques I used</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Supabase</span><span class="chip">Gemini API</span><span class="chip">Groq</span><span class="chip">TF-IDF</span><span class="chip">Cosine Similarity</span></div>
+        
       </div>
-      <h3>Talent Profile Management System</h3>
-      <div class="project-type">Final Year Project · Team Leader · AI / Backend</div>
-      <p class="project-summary">An industry-based talent management platform designed to support recruitment workflows, from candidate applications and resume processing to talent discovery, interview coordination and hiring approvals.</p>
-      <h4>MY CONTRIBUTIONS</h4>
-      <ul><li>Leading a four-member university team and coordinating development work with industry-client stakeholders.</li><li>Developing an AI-assisted recruitment experience with natural-language candidate search, candidate comparison and explainable recommendations.</li><li>Designing a deterministic competency-scoring approach using weighted skills, experience, domain knowledge, education and tools, with required/preferred-skill handling and evidence-based explanations.</li><li>Working on a resume-processing pipeline that combines document extraction/OCR and language-model fallback approaches.</li><li>Integrating language-model services for query interpretation and explanations while keeping candidate ranking logic deterministic.</li></ul>
-      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Supabase</span><span class="chip">Gemini API</span><span class="chip">Groq</span><span class="chip">TF-IDF</span><span class="chip">Cosine Similarity</span></div>
-      
-    </article>
+    </details>
     
-    <article class="project-card reveal">
-      <div class="project-top">
-        <span class="project-number">PROJECT / 02</span>
-        <span class="project-status">Academic project</span>
+    <details class="project-card reveal" name="featured-project">
+      <summary>
+        <h3>Smart Traffic Light System &amp; SmartCity<span class="project-preview">An adaptive traffic light that responds to road conditions and reports activity to a SmartCity dashboard.</span></h3>
+      </summary>
+      <div class="project-body">
+        <h4>About the project</h4>
+        <p>A sensor-driven traffic management concept that supports adaptive traffic-light behaviour, emergency handling and dashboard-based monitoring as part of a wider SmartCity system.</p>
+        <h4>My role</h4>
+        <p>I led the SmartCity architecture and helped connect the traffic-light subsystem to the wider platform.</p>
+        <h4>What I did</h4>
+        <ul><li>Led the architecture of a four-subsystem SmartCity solution connected through MQTT and ThingsBoard.</li><li>Worked on edge analytics using Raspberry Pi, including a Gap-Out Efficiency Score calculated at five-minute intervals.</li><li>Designed distinct alert patterns and response modes for emergency vehicles, earthquakes and floods.</li><li>Contributed to the integration of embedded devices, backend services and dashboard monitoring.</li></ul>
+        <h4>Skills I developed</h4>
+        <p>I practised tracing sensor data from the device to the dashboard and using edge analytics to evaluate signal timing.</p>
+        <h4>Tools and techniques I used</h4>
+        <div class="chips"><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">MariaDB</span><span class="chip">MQTT</span><span class="chip">ThingsBoard</span></div>
+        
       </div>
-      <h3>Smart Traffic Light System &amp; SmartCity</h3>
-      <div class="project-type">IoT · Architecture Lead</div>
-      <p class="project-summary">A sensor-driven traffic management concept that supports adaptive traffic-light behaviour, emergency handling and dashboard-based monitoring as part of a wider SmartCity system.</p>
-      <h4>MY CONTRIBUTIONS</h4>
-      <ul><li>Led the architecture of a four-subsystem SmartCity solution connected through MQTT and ThingsBoard.</li><li>Worked on edge analytics using Raspberry Pi, including a Gap-Out Efficiency Score calculated at five-minute intervals.</li><li>Designed distinct alert patterns and response modes for emergency vehicles, earthquakes and floods.</li><li>Contributed to the integration of embedded devices, backend services and dashboard monitoring.</li></ul>
-      <div class="chips"><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">MariaDB</span><span class="chip">MQTT</span><span class="chip">ThingsBoard</span></div>
-      
-    </article>
+    </details>
     
-    <article class="project-card reveal">
-      <div class="project-top">
-        <span class="project-number">PROJECT / 03</span>
-        <span class="project-status">Academic project</span>
+    <details class="project-card reveal" name="featured-project">
+      <summary>
+        <h3>TBRGS: Traffic-Based Route Guidance System<span class="project-preview">A route planner that uses predicted traffic to recommend three alternative routes.</span></h3>
+      </summary>
+      <div class="project-body">
+        <h4>About the project</h4>
+        <p>A traffic-aware route guidance project that predicts traffic flow on the Boroondara SCATS network and uses the predictions to recommend alternative routes.</p>
+        <h4>My role</h4>
+        <p>My coursework focused on traffic prediction, route-search algorithms and visualising how those algorithms explore a map.</p>
+        <h4>What I did</h4>
+        <ul><li>Explored LSTM, GRU and SimpleRNN models for traffic-flow prediction.</li><li>Connected traffic predictions with A* and Yen&#x27;s algorithm to identify and recommend the top three routes.</li><li>Implemented and compared six search algorithms across ten maps.</li><li>Built a graphical visualiser to help inspect route-search behaviour.</li></ul>
+        <h4>Skills I developed</h4>
+        <p>I learned to connect traffic forecasts to route selection and compare how search algorithms behave across different maps.</p>
+        <h4>Tools and techniques I used</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">LSTM</span><span class="chip">GRU</span><span class="chip">A*</span><span class="chip">Yen&#x27;s Algorithm</span></div>
+        
       </div>
-      <h3>TBRGS: Traffic-Based Route Guidance System</h3>
-      <div class="project-type">AI / Algorithms · Coursework</div>
-      <p class="project-summary">A traffic-aware route guidance project that predicts traffic flow on the Boroondara SCATS network and uses the predictions to recommend alternative routes.</p>
-      <h4>MY CONTRIBUTIONS</h4>
-      <ul><li>Explored LSTM, GRU and SimpleRNN models for traffic-flow prediction.</li><li>Connected traffic predictions with A* and Yen&#x27;s algorithm to identify and recommend the top three routes.</li><li>Implemented and compared six search algorithms across ten maps.</li><li>Built a graphical visualiser to help inspect route-search behaviour.</li></ul>
-      <div class="chips"><span class="chip">Python</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">LSTM</span><span class="chip">GRU</span><span class="chip">A*</span><span class="chip">Yen&#x27;s Algorithm</span></div>
-      
-    </article>
+    </details>
     </div>
       </section>
 
